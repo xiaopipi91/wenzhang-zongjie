@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* ===== 设计主题 ===== */
+@theme {
+  /* 暖色中性色板 */
+  --color-warm-bg: #fbf8f4;
+  --color-warm-text: #2d2b2a;
+  --color-warm-muted: #8b8682;
+  --color-warm-accent: #d4a574;
+  --color-warm-accent-deep: #c4956a;
+  --color-warm-accent-light: #e8c9a0;
+  --color-warm-error: #e88b7c;
+  --color-warm-success: #8bb59e;
+
+  /* 毛玻璃 */
+  --color-glass-bg: rgba(255, 255, 255, 0.72);
+  --color-glass-border: rgba(255, 255, 255, 0.5);
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", system-ui, -apple-system, sans-serif;
+}
+
+/* ===== 基础样式 ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #fbf8f4 0%, #f5efe8 30%, #faf5f0 60%, #fdf9f6 100%);
+  color: var(--color-warm-text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 背景装饰元素 */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  width: 400px;
+  height: 400px;
+  background: rgba(212, 165, 116, 0.25);
+  top: -100px;
+  right: -100px;
+}
+
+body::after {
+  width: 350px;
+  height: 350px;
+  background: rgba(232, 139, 124, 0.15);
+  bottom: -100px;
+  left: -80px;
+}
+
+/* ===== 毛玻璃卡片 ===== */
+.glass-card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== 自定义动画 ===== */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* ===== 文本输入区域 ===== */
+textarea::placeholder {
+  color: var(--color-warm-muted);
+  opacity: 0.5;
+}
+
+textarea::selection {
+  background: rgba(212, 165, 116, 0.25);
+}
+
+/* ===== 滚动条美化 ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 134, 130, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 134, 130, 0.35);
+}
